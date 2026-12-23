@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
+import BlurText from './BlurText'
 import cesgarImg from '../assets/screencapture-cesgar-co-2026-02-20-23_43_38.png'
 import kinecImg from '../assets/screencapture-yonychaparro-github-io-PROPUESTA-KINEC-ENERGY-2026-02-20-23_48_06.png'
 import banquetesImg from '../assets/screencapture-yonychaparro-github-io-landing-page-Banquetes-Acapulco-Eventos-2026-02-20-23_55_45.png'
@@ -11,7 +12,7 @@ const projects = [
     title: 'CESGAR',
     category: 'E-commerce · Servicios 3D',
     description: 'Plataforma web con tienda online, cotizador instantáneo de impresión 3D y portafolio de proyectos para empresa especializada en Bogotá.',
-    tags: ['WordPress', 'WooCommerce', 'Cotizador'],
+    tags: ['Cotizador instantáneo', 'Tienda en línea', 'Automatización comercial'],
     color: '#1e3a5f',
     url: 'https://cesgar.com.co/',
     thumbnail: cesgarImg,
@@ -22,7 +23,7 @@ const projects = [
     title: 'Kinec Energy',
     category: 'Landing Page · Movilidad Eléctrica',
     description: 'Sitio web para empresa de instalación de cargadores para vehículos eléctricos en Bogotá y La Sabana, con galería de proyectos y formulario de cotización.',
-    tags: ['HTML', 'CSS', 'JavaScript'],
+    tags: ['Generación de demanda', 'Formulario de cotización', 'Galería de proyectos'],
     color: '#10b981',
     url: 'https://kineticenergysoluciones.com/',
     thumbnail: kinecImg,
@@ -33,7 +34,7 @@ const projects = [
     title: 'Banquetes Acapulco',
     category: 'Landing Page · Eventos & Banquetes',
     description: 'Landing page para restaurante y empresa de eventos con más de 40 años en Bogotá. Catálogo completo de servicios, galería de celebraciones, reseñas de Google y cotización directa por WhatsApp.',
-    tags: ['HTML', 'CSS', 'JavaScript'],
+    tags: ['Captura de clientes', 'Cotización por WhatsApp', 'Optimizada para móvil'],
     color: '#eab308',
     url: 'https://yonychaparro.github.io/landing-page-Banquetes-Acapulco-Eventos/',
     thumbnail: banquetesImg,
@@ -44,8 +45,8 @@ const projects = [
     title: 'El Espiral',
     category: 'Landing Page · Cultura Urbana',
     description: 'Sitio web para colectivo de cultura freestyle en Bogotá. Agenda de eventos, galería de fotos, tienda de merchandising, patrocinadores y formulario de contacto.',
-    tags: ['HTML', 'CSS', 'JavaScript'],
-    color: '#eab308',
+    tags: ['Agenda de eventos', 'Tienda de merchandising', 'Patrocinios'],
+    color: '#8b5cf6',
     url: 'https://yonychaparro.github.io/Marketing-Digital/index.html',
     thumbnail: espiralImg,
     scrollPreview: true,
@@ -120,6 +121,7 @@ function ProjectCard({ project, index }) {
               src={project.thumbnail}
               alt={project.title}
               className="w-full h-auto object-top"
+              loading="lazy"
               animate={{ y: shouldAnimate ? scrollDist : 0 }}
               transition={{ duration: 4, ease: 'linear' }}
             />
@@ -201,10 +203,14 @@ export default function Portfolio() {
           <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4">
             Proyectos que <span className="text-cyber-gradient">hablan por sí solos</span>
           </h2>
-          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Cada proyecto es una historia de transformación. Mira cómo hemos ayudado a empresas
-            a crecer con tecnología de alto impacto.
-          </p>
+          <BlurText
+            text="Empresas reales de Bogotá que hoy captan clientes, cotizan y venden en línea con lo que construimos."
+            delay={35}
+            animateBy="words"
+            direction="bottom"
+            stepDuration={0.3}
+            className="text-slate-400 text-lg max-w-2xl mx-auto justify-center"
+          />
         </motion.div>
 
         {/* Grid */}

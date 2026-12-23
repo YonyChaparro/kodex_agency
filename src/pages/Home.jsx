@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Hero, SEO, Loader } from '../components'
 
+const Services = lazy(() => import('../components/Services'))
 const WhyKodex = lazy(() => import('../components/WhyKodex'))
 const Process = lazy(() => import('../components/Process'))
 const Pricing = lazy(() => import('../components/Pricing'))
@@ -11,11 +12,12 @@ export default function Home() {
     return (
         <>
             <SEO
-                title="Software de Alto Impacto"
-                description="Agencia de desarrollo web y mobile de alto impacto. Construimos productos digitales que generan impacto real en tu negocio."
+                title="Software a medida que automatiza tu negocio"
+                description="Sitios web, tiendas en línea, cotizadores y software a medida para empresas en Bogotá y LATAM. Captamos clientes, automatizamos tareas manuales y conectamos tus herramientas."
             />
             <Hero />
             <Suspense fallback={<Loader />}>
+                <Services />
                 <WhyKodex />
                 <Process />
                 <Pricing />

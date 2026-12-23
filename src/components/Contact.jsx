@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import BlurText from './BlurText'
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -80,14 +81,14 @@ export default function Contact() {
               Cuéntanos tu{' '}
               <span className="text-cyber-gradient">proyecto</span>
             </motion.h2>
-            <motion.p
+            <BlurText
+              text="Responderemos en menos de 24 horas. Si prefieres una respuesta inmediata, escríbenos directo por WhatsApp."
+              delay={35}
+              animateBy="words"
+              direction="bottom"
+              stepDuration={0.3}
               className="text-slate-400 text-lg mb-10 leading-relaxed"
-              variants={fadeInUp}
-              custom={2}
-            >
-              Responderemos en menos de 24 horas. Si prefieres una respuesta inmediata,
-              escríbenos directo por WhatsApp.
-            </motion.p>
+            />
 
             {/* Info cards */}
             <motion.div className="space-y-4" variants={fadeInUp} custom={3}>
@@ -173,7 +174,7 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div>
+              <div className="relative">
                 <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
                   Asunto
                 </label>
@@ -181,15 +182,17 @@ export default function Contact() {
                   name="subject"
                   value={form.subject}
                   onChange={handleChange}
-                  className={inputClass}
+                  className={`${inputClass} appearance-none pr-10`}
                 >
-                  <option value="" disabled>Selecciona un tema</option>
-                  <option value="Quiero una landing page">Quiero una landing page</option>
-                  <option value="Quiero un e-commerce">Quiero un e-commerce</option>
-                  <option value="Quiero una app web">Quiero una app web</option>
-                  <option value="Quiero rediseñar mi sitio">Quiero rediseñar mi sitio</option>
-                  <option value="Otro">Otro</option>
+                  <option value="" disabled className="bg-slate-900 text-slate-500">Selecciona un tema</option>
+                  <option value="Quiero automatizar atención y ventas por WhatsApp" className="bg-slate-900 text-white">Quiero automatizar atención y ventas por WhatsApp</option>
+                  <option value="Necesito un software o plataforma interna a medida" className="bg-slate-900 text-white">Necesito un software o plataforma interna a medida</option>
+                  <option value="Quiero renovar mi web o tienda en línea para vender más" className="bg-slate-900 text-white">Quiero renovar mi web o tienda en línea para vender más</option>
+                  <option value="Aún no estoy seguro, quiero un diagnóstico" className="bg-slate-900 text-white">Aún no estoy seguro, quiero un diagnóstico</option>
                 </select>
+                <span className="material-icons absolute right-3 top-1/2 translate-y-1 text-slate-500 text-lg pointer-events-none">
+                  expand_more
+                </span>
               </div>
 
               <div>
@@ -202,7 +205,7 @@ export default function Contact() {
                   onChange={handleChange}
                   required
                   rows={5}
-                  placeholder="Cuéntanos de tu proyecto, presupuesto aproximado y cualquier detalle relevante..."
+                  placeholder="¿Qué te quita más tiempo hoy o qué quieres vender mejor? Con un par de líneas basta."
                   className={`${inputClass} resize-none`}
                 />
               </div>
@@ -233,6 +236,9 @@ export default function Contact() {
                   </>
                 )}
               </motion.button>
+              <p className="text-center text-xs text-slate-500 -mt-2">
+                Sin compromiso. En una llamada corta te decimos qué conviene para tu caso y qué impacto puedes esperar.
+              </p>
 
               {/* Feedback */}
               <AnimatePresence>

@@ -1,20 +1,23 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import BlurText from './BlurText'
 
 const footerLinks = {
+  servicios: [
+    { label: 'Sitios que generan clientes', href: '/#servicios' },
+    { label: 'Tiendas y cotizadores en línea', href: '/#servicios' },
+    { label: 'Software a medida y automatización', href: '/#servicios' },
+  ],
   empresa: [
-    { label: 'Sobre Nosotros', href: '#' },
-    { label: 'Carreras', href: '#' },
-    { label: 'Blog', href: '#' },
+    { label: 'Por qué Kodex', href: '/#por-que-kodex' },
+    { label: 'Nuestro Proceso', href: '/#proceso' },
+    { label: 'Portafolio', href: '/#portfolio' },
+    { label: 'Blog', href: '/blog' },
   ],
-  legal: [
-    { label: 'Privacidad', href: '#' },
-    { label: 'Términos', href: '#' },
-  ],
-  social: [
-    { label: 'LinkedIn', href: '#' },
-    { label: 'Twitter / X', href: '#' },
-    { label: 'Instagram', href: '#' },
+  contacto: [
+    { label: 'WhatsApp', href: 'https://wa.me/573227619848' },
+    { label: 'Email', href: 'mailto:contact@kodex.agency' },
+    { label: 'Hablar con un especialista', href: '/#contacto' },
   ],
 }
 
@@ -72,17 +75,14 @@ export default function Footer() {
         >
           ¿Listo para escalar?
         </motion.h2>
-        <motion.p 
-          className="text-xl text-slate-400 mb-10"
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ delay: 0.1 }}
-        >
-          No pierdas más tiempo con soluciones mediocres. Construyamos el futuro de tu empresa
-          hoy.
-        </motion.p>
+        <BlurText
+          text="No pierdas más tiempo con soluciones mediocres. Construyamos el futuro de tu empresa hoy."
+          delay={40}
+          animateBy="words"
+          direction="bottom"
+          stepDuration={0.35}
+          className="text-xl text-slate-400 mb-10 justify-center"
+        />
         <motion.a
           className="btn-whatsapp mb-16 text-lg px-8 py-5 gap-4"
           href="https://wa.me/573227619848"
@@ -102,7 +102,7 @@ export default function Footer() {
         </motion.a>
 
         {/* Footer Links */}
-        <motion.div 
+        <motion.div
           className="grid grid-cols-2 md:grid-cols-4 gap-8 text-left border-t border-slate-800 pt-12 mb-12"
           variants={staggerContainer}
           initial="hidden"
@@ -110,14 +110,22 @@ export default function Footer() {
           viewport={{ once: true, amount: 0.2 }}
         >
           <motion.div variants={fadeInUp}>
+            <h4 className="text-white font-bold mb-4">Servicios</h4>
+            <ul className="space-y-2 text-sm text-slate-500">
+              {footerLinks.servicios.map((link, i) => (
+                <motion.li key={link.label} variants={linkItemVariants} custom={i}>
+                  <a className="hover:text-primary transition-colors" href={link.href}>
+                    {link.label}
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+          <motion.div variants={fadeInUp}>
             <h4 className="text-white font-bold mb-4">Empresa</h4>
             <ul className="space-y-2 text-sm text-slate-500">
               {footerLinks.empresa.map((link, i) => (
-                <motion.li 
-                  key={link.label}
-                  variants={linkItemVariants}
-                  custom={i}
-                >
+                <motion.li key={link.label} variants={linkItemVariants} custom={i}>
                   <a className="hover:text-primary transition-colors" href={link.href}>
                     {link.label}
                   </a>
@@ -126,15 +134,16 @@ export default function Footer() {
             </ul>
           </motion.div>
           <motion.div variants={fadeInUp}>
-            <h4 className="text-white font-bold mb-4">Legal</h4>
+            <h4 className="text-white font-bold mb-4">Contacto</h4>
             <ul className="space-y-2 text-sm text-slate-500">
-              {footerLinks.legal.map((link, i) => (
-                <motion.li 
-                  key={link.label}
-                  variants={linkItemVariants}
-                  custom={i}
-                >
-                  <a className="hover:text-primary transition-colors" href={link.href}>
+              {footerLinks.contacto.map((link, i) => (
+                <motion.li key={link.label} variants={linkItemVariants} custom={i}>
+                  <a
+                    className="hover:text-primary transition-colors"
+                    href={link.href}
+                    target={link.href.startsWith('http') ? '_blank' : undefined}
+                    rel="noopener noreferrer"
+                  >
                     {link.label}
                   </a>
                 </motion.li>
@@ -142,31 +151,15 @@ export default function Footer() {
             </ul>
           </motion.div>
           <motion.div variants={fadeInUp}>
-            <h4 className="text-white font-bold mb-4">Social</h4>
-            <ul className="space-y-2 text-sm text-slate-500">
-              {footerLinks.social.map((link, i) => (
-                <motion.li 
-                  key={link.label}
-                  variants={linkItemVariants}
-                  custom={i}
-                >
-                  <a className="hover:text-primary transition-colors" href={link.href}>
-                    {link.label}
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
-          <motion.div variants={fadeInUp}>
-            <motion.span 
+            <motion.a
+              href="/"
               className="text-xl font-bold tracking-tighter text-white block mb-4"
               whileHover={{ scale: 1.05 }}
             >
               KODEX<span className="text-primary">.AGENCY</span>
-            </motion.span>
-            <p className="text-xs text-slate-600">
-              Bogotá D.C., Colombia
-            </p>
+            </motion.a>
+            <p className="text-xs text-slate-600 mb-2">Bogotá D.C., Colombia</p>
+            <p className="text-xs text-slate-700">contact@kodex.agency</p>
           </motion.div>
         </motion.div>
 

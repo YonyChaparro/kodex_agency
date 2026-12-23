@@ -1,11 +1,13 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import heroBg from '../assets/20260410_221637.jpg'
+import BlurText from './BlurText'
 
-const techStack = [
-  { name: 'React', icon: 'code', color: '#61DAFB' },
-  { name: 'AWS', icon: 'cloud', color: '#FF9900' },
-  { name: 'Node', icon: 'dns', color: '#339933' },
-  { name: 'Stripe', icon: 'payments', color: '#635BFF' },
+const benefits = [
+  { name: 'Cotización automática', icon: 'request_quote', color: '#21d9ed' },
+  { name: 'Integración con WhatsApp', icon: 'chat', color: '#25D366' },
+  { name: 'Pagos en línea', icon: 'payments', color: '#a78bfa' },
+  { name: 'Acompañamiento post-lanzamiento', icon: 'support_agent', color: '#f59e0b' },
 ]
 
 const fadeInUp = {
@@ -44,12 +46,17 @@ export default function Hero() {
     <section
       ref={containerRef}
       className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen"
+      style={{
+        backgroundImage: `url(${heroBg})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
     >
       {/* Background Effects */}
-      <div className="absolute inset-0 bg-background-dark z-[-2]"></div>
-      <div className="absolute inset-0 bg-grid-pattern z-[-1]"></div>
+      <div className="absolute inset-0 bg-background-dark/90 z-0"></div>
+      <div className="absolute inset-0 bg-grid-pattern z-1"></div>
       <motion.div
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary rounded-full blur-[100px] z-[-1]"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-primary rounded-full blur-[100px] z-1"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 0.1 }}
         transition={{ duration: 1.5, ease: 'easeOut' }}
@@ -73,32 +80,30 @@ export default function Hero() {
           custom={0}
         >
           <span className="w-2 h-2 rounded-full bg-primary mr-2 animate-pulse"></span>
-          ACEPTANDO NUEVOS PROYECTOS 2026
+          INGENIERÍA DE SOFTWARE · BOGOTÁ / GLOBAL
         </motion.div>
 
         {/* Main Heading */}
-        <motion.h1
-          className="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight glow-text"
-          variants={fadeInUp}
-          initial="hidden"
-          animate="visible"
-          custom={1}
-        >
-          Transformamos Negocios con <br className="hidden md:block" />
-          <span className="text-cyber-gradient">Software de Alto Impacto</span>
-        </motion.h1>
+        <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight glow-text justify-center">
+          <BlurText
+            text="Software a medida que automatiza y hace crecer tu negocio"
+            delay={80}
+            animateBy="words"
+            direction="top"
+            stepDuration={0.4}
+            className="text-5xl md:text-7xl font-extrabold tracking-tight text-white leading-tight glow-text justify-center"
+          />
+        </h1>
 
         {/* Subtitle */}
-        <motion.p
-          className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-slate-400 font-light mb-10"
-          variants={fadeInUp}
-          initial="hidden"
-          animate="visible"
-          custom={2}
-        >
-          Desarrollo a medida, automatización y diseño estratégico para empresas que buscan
-          velocidad y escalabilidad. De la idea al mercado en tiempo récord.
-        </motion.p>
+        <BlurText
+          text="Sitios, tiendas en línea y plataformas que captan clientes, cotizan solas y eliminan tareas manuales. Te hablamos de resultados, no de código."
+          delay={30}
+          animateBy="words"
+          direction="bottom"
+          stepDuration={0.3}
+          className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-slate-400 font-light mb-10 justify-center"
+        />
 
         {/* CTA Buttons */}
         <motion.div
@@ -110,11 +115,11 @@ export default function Hero() {
         >
           <motion.a
             className="btn-primary"
-            href="#precios"
+            href="#contacto"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            VER PLANES
+            HABLAR CON UN ESPECIALISTA
             <span className="material-icons ml-2 text-lg">arrow_forward</span>
           </motion.a>
           <motion.a
@@ -136,7 +141,7 @@ export default function Hero() {
           custom={4}
         >
           <p className="text-sm text-slate-500 uppercase tracking-widest mb-6 font-semibold">
-            Desarrollamos con tecnología de punta
+            Lo que gana tu negocio
           </p>
           <motion.div
             className="flex flex-wrap justify-center gap-8 md:gap-16"
@@ -144,21 +149,21 @@ export default function Hero() {
             initial="hidden"
             animate="visible"
           >
-            {techStack.map((tech, i) => (
+            {benefits.map((tech, i) => (
               <motion.div
                 key={tech.name}
-                className="flex items-center gap-2 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500"
+                className="flex items-center gap-2 opacity-70 hover:opacity-100 transition-all duration-500"
                 variants={fadeInUp}
                 custom={i}
                 whileHover={{ scale: 1.1, y: -5 }}
               >
                 <span
-                  className="material-icons text-4xl"
+                  className="material-icons text-3xl"
                   style={{ color: tech.color }}
                 >
                   {tech.icon}
                 </span>
-                <span className="font-bold text-xl text-white">{tech.name}</span>
+                <span className="font-semibold text-base md:text-lg text-white">{tech.name}</span>
               </motion.div>
             ))}
           </motion.div>

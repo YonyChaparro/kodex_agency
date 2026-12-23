@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
+import BlurText from './BlurText'
 
 const features = [
   {
@@ -66,7 +67,7 @@ export default function WhyKodex() {
   const y = useTransform(scrollYProgress, [0, 1], [40, -40])
 
   return (
-    <section ref={containerRef} className="py-24 lg:py-32 bg-background-dark relative overflow-hidden" id="servicios">
+    <section ref={containerRef} className="py-24 lg:py-32 bg-background-dark relative overflow-hidden" id="por-que-kodex">
       {/* Background glow */}
       <motion.div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-primary rounded-full blur-[160px] opacity-[0.04] pointer-events-none"
@@ -96,14 +97,14 @@ export default function WhyKodex() {
             No somos una agencia más.{' '}
             <span className="text-cyber-gradient">Somos tu equipo.</span>
           </motion.h2>
-          <motion.p
-            className="text-slate-400 text-lg max-w-2xl mx-auto"
-            variants={fadeInUp}
-            custom={2}
-          >
-            Combinamos estrategia, diseño y tecnología para construir productos digitales que
-            generan impacto real en tu negocio.
-          </motion.p>
+          <BlurText
+            text="Combinamos estrategia, diseño y tecnología para construir productos digitales que generan impacto real en tu negocio."
+            delay={35}
+            animateBy="words"
+            direction="bottom"
+            stepDuration={0.3}
+            className="text-slate-400 text-lg max-w-2xl mx-auto justify-center"
+          />
         </motion.div>
 
         {/* Features Grid */}

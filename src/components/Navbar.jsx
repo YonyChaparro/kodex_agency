@@ -1,20 +1,23 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import logoIcon from '../assets/developer_mode_tv_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg'
+
+// Ocultar ES/EN hasta que todo el sitio esté traducido.
+const SHOW_LANG_SWITCHER = false
 
 const navLinksData = [
   { key: 'navbar.servicios', href: '/#servicios' },
   { key: 'navbar.proceso', href: '/#proceso' },
   { key: 'navbar.proyectos', href: '/#portfolio' },
-  { key: 'navbar.precios', href: '/#precios' },
+  { key: 'navbar.en_accion', href: '/#en-accion' },
   { key: 'navbar.contacto', href: '/#contacto' },
   { key: 'navbar.blog', href: '/blog' },
 ]
 
-const ICON_MAP = ['design_services', 'sync', 'star', 'payments', 'chat', 'article']
+const ICON_MAP = ['design_services', 'sync', 'star', 'play_circle', 'chat', 'article']
 
 // Path SVG para el ícono hamburguesa animado
 const Path = (props) => (
@@ -129,21 +132,21 @@ const MobileDrawer = ({ onClose, t, i18n }) =>
         </nav>
 
         {/* Selector de idioma Mobile */}
-        <div className="flex px-8 py-3 gap-4 border-t border-white/[0.07] justify-center items-center">
+        {SHOW_LANG_SWITCHER && <div className="flex px-8 py-3 gap-4 border-t border-white/[0.07] justify-center items-center">
           <button
             onClick={() => { i18n.changeLanguage('es'); onClose(); }}
-            className={`text-sm font-semibold transition-colors \${i18n.language.startsWith('es') ? 'text-primary' : 'text-slate-400'}`}
+            className={`text-sm font-semibold transition-colors ${i18n.language.startsWith('es') ? 'text-primary' : 'text-slate-400'}`}
           >
             ES
           </button>
           <span className="text-slate-600">|</span>
           <button
             onClick={() => { i18n.changeLanguage('en'); onClose(); }}
-            className={`text-sm font-semibold transition-colors \${i18n.language.startsWith('en') ? 'text-primary' : 'text-slate-400'}`}
+            className={`text-sm font-semibold transition-colors ${i18n.language.startsWith('en') ? 'text-primary' : 'text-slate-400'}`}
           >
             EN
           </button>
-        </div>
+        </div>}
 
         {/* CTA WhatsApp */}
         <div className="px-6 pb-8 pt-4 border-t border-white/[0.07]">
@@ -242,20 +245,20 @@ export default function Navbar() {
             ))}
 
             {/* Language Switcher Desktop */}
-            <div className="flex items-center gap-2 border-l border-slate-700 pl-4 ml-2">
+            {SHOW_LANG_SWITCHER && <div className="flex items-center gap-2 border-l border-slate-700 pl-4 ml-2">
               <button
                 onClick={() => i18n.changeLanguage('es')}
-                className={`text-xs font-bold transition-colors hover:text-primary \${i18n.language.startsWith('es') ? 'text-primary' : 'text-slate-500'}`}
+                className={`text-xs font-bold transition-colors hover:text-primary ${i18n.language.startsWith('es') ? 'text-primary' : 'text-slate-500'}`}
               >
                 ES
               </button>
               <button
                 onClick={() => i18n.changeLanguage('en')}
-                className={`text-xs font-bold transition-colors hover:text-primary \${i18n.language.startsWith('en') ? 'text-primary' : 'text-slate-500'}`}
+                className={`text-xs font-bold transition-colors hover:text-primary ${i18n.language.startsWith('en') ? 'text-primary' : 'text-slate-500'}`}
               >
                 EN
               </button>
-            </div>
+            </div>}
           </div>
 
           {/* CTA Button Desktop */}
